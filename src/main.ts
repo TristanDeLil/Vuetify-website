@@ -3,13 +3,14 @@ import App from './App.vue'
 import router from './router'
 import vuetify from './plugins/vuetify'
 import { loadFonts } from './plugins/webfontloader'
-import {createPinia} from 'pinia'
+import { createPinia } from 'pinia'
 
 
+const pinia = createPinia()
 loadFonts()
 
 createApp(App)
   .use(router)
-  .use(createPinia)
   .use(vuetify)
+  .use(pinia)
   .mount('#app')
