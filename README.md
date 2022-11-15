@@ -1,40 +1,19 @@
-# combined-vuetify
+# Mobile Apps - Assignment - API - Captcha - Progress - Vuetify
 
-This template should help get you started developing with Vue 3 in Vite.
+Use this repository to combine the different assignments you made for the course mobile apps.
 
-## Recommended IDE Setup
+This includes the following:
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
+* TODO Listing
+* Funny Captcha component
+* Progress Bar
+* GitHub API
+* Chuck Norris Question
 
-## Type Support for `.vue` Imports in TS
+Make sure to create a view for each of these components and style everything with vuetify. This means you will need to refactor all your components to make use of the vuetify components.
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin) to make the TypeScript language service aware of `.vue` types.
+Setup a general application wireframe with at least a `v-main`, a `v-app-bar` and a `v-footer`.
 
-If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has also implemented a [Take Over Mode](https://github.com/johnsoncodehk/volar/discussions/471#discussioncomment-1361669) that is more performant. You can enable it by the following steps:
+Allow the user to navigate between the different views by means of the `v-app-bar`.
 
-1. Disable the built-in TypeScript Extension
-    1) Run `Extensions: Show Built-in Extensions` from VSCode's command palette
-    2) Find `TypeScript and JavaScript Language Features`, right click and select `Disable (Workspace)`
-2. Reload the VSCode window by running `Developer: Reload Window` from the command palette.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vitejs.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
+Add some general information about yourself in the `v-footer` component.

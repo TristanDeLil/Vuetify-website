@@ -21,6 +21,7 @@
         <v-btn color="red" to="/github">Github</v-btn>
         <v-btn color="black" to="/funnycaptcha">funny captcha</v-btn>
         <v-btn color="red" to="/todo">ToDo</v-btn>
+        <v-btn color="black" to="/treelisting">treelisting</v-btn>
 
         <v-spacer></v-spacer>
 
