@@ -27,8 +27,8 @@ jobs:
       - name: Build dist
         run: npm run build
 
-      #- name: Copy netlify.toml
-      #  run: cp netlify.toml ./dist
+      - name: Copy netlify.toml
+        run: cp netlify.toml ./dist
 
         # https://github.com/nwtgck/actions-netlify
       - name: Deploy to Netlify

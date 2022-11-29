@@ -10,7 +10,7 @@
         
         <!-- <v-spacer></v-spacer> -->
 
-        <v-app-bar-title>combined ex</v-app-bar-title>
+        <v-app-bar-title>combined</v-app-bar-title>
         
         <v-spacer></v-spacer>
 
