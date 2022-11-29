@@ -5,6 +5,7 @@
 <template>
   <div class="about">
     <h1>This is an about page {{dust_api}}</h1>
+    <h2>{{$GITHUB_BEARER_TOKEN}}</h2>
   </div>
 </template>
 
