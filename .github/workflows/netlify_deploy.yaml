@@ -5,8 +5,8 @@ on:
     branches: [ master ]
 
 env:
-  VITE_DUST_API: "https://dust.devbitapp.be/api"
-
+  # VITE_DUST_API: "https://dust.devbitapp.be/api"
+   VITE_DUST_API: ${{ secrets.VITE_DUST_API }}
 jobs:
   build:
     runs-on: ubuntu-latest
