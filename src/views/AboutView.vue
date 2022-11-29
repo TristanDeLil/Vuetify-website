@@ -1,6 +1,10 @@
+<script setup lang="ts">
+  const dust_api = import.meta.env.VITE_DUST_API
+</script>
+
 <template>
   <div class="about">
-    <h1>This is an about page</h1>
+    <h1>This is an about page {{dust_api}}</h1>
   </div>
 </template>
 

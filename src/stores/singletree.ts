@@ -39,7 +39,7 @@ export const useTreeStore = defineStore('singletree', () => {
             console.log(sensor.value)
             loading.value = false;
             sensor.value.forEach(element => {
-                sensorValues.value.push(element.value);
+                sensorValues.value.push(element.value.toString);
             });
             console.log(sensorValues.value)
         })
