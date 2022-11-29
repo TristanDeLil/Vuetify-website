@@ -5,7 +5,8 @@ import ToDoView from '@/views/ToDoView.vue'
 import FunnyCaptchaView from '@/views/FunnyCaptchaView.vue'
 import ProgressBarView from '@/views/ProgressBarView.vue'
 import chuckView from '@/views/chuckView.vue'
-import TreeView from '@/views/TreeListingView.vue'
+import TreeListingView from '@/views/TreeListingView.vue'
+import TreeView from '@/views/TreeView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -43,6 +44,11 @@ const router = createRouter({
     {
       path: '/treelisting',
       name: 'treelisting',
+      component: TreeListingView
+    },
+    {
+      path: '/tree/:id',
+      name: 'tree',
       component: TreeView
     },
     {
