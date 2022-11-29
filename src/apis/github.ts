@@ -1,10 +1,11 @@
 import axios from 'axios'
 
 const api = axios.create({
-    baseURL: import.meta.env.VITE_DUST_API,
+    /*baseURL: import.meta.env.VITE_DUST_API,
     headers: {
         Authorization: `Bearer ${import.meta.env.VITE_API_TOKEN}`
-    }
+    }*/
+    baseURL: '/githubapi'
 });
 
 const Users = {
