@@ -1,9 +1,9 @@
 [[redirects]]
   from = "/githubapi/*"
-  to = "/https://api.github.com/:splat"
+  to = "https://api.github.com/:splat"
   status = 200
   force = true
-  headers = {X-From = "Netlify", Authentication = "Bearer: $GITHUB_BEARER_TOKEN"}
+  headers = {X-From = "Netlify", authentication = "Bearer: $GITHUB_BEARER_TOKEN"}
 
 [[redirects]]
   from = "/*"
