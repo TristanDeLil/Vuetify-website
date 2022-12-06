@@ -12,7 +12,7 @@
     var options = ref({
           series: [{
             name: "value",
-            data: [10, 41, 35, 51, 49, 62, 69, 91, 148]
+            data: treeStore.sensorval
         }],
         chartOptions: {
             chart: {
@@ -33,14 +33,16 @@
     <div class="bg-white" elevation="21">
         
         <ul v-if="!treeStore.loading">
-            <h1>this is tree listing page of {{}}</h1>
+            <div v-for="sensor in treeStore.allsensors" :key="sensor.id">
+                <h3>{{sensor.name}}</h3>
+                <p>{{sensor.type}}</p>
+                <p>{{sensor.last_value}}</p>
+            </div>
             <apexchart width="500" type="line"  :options="options.chartOptions"  :series="options.series"></apexchart>
         </ul>
         <div v-else>
             <v-progress-linear color="deep-purple-accent-4" indeterminate rounded height="6"></v-progress-linear>
         </div>
-        <div>id: {{$route.params.id}}</div>
-        
     </div>
     
 </template>
