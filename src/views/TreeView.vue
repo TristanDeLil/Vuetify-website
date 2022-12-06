@@ -22,12 +22,22 @@
             chart: {
                 id: "vuechart-example",
             },
+            xaxis: {
+                categories: treeStore.sensortimes,
+            },
             },
         });
 
-    const fetch_timeline = function(id : string){
-        console.log(`fetch timeline ${id}`)
-        treeStore.fetch_Sensor(id);
+    const fetch_timeline24h = function(id : string){
+        treeStore.fetch_Sensor24h(id);
+    }
+
+    const fetch_timeline7d = function(id : string){
+        treeStore.fetch_Sensor7d(id);
+    }
+
+    const fetch_timeline31d = function(id : string){
+        treeStore.fetch_Sensor31d(id);
     }
 
     onMounted(() => {
@@ -42,9 +52,11 @@
 
             <v-row v-for="sensor in treeStore.allsensors" :key="sensor.id">
                 <v-col class="sensorwidget">
-                    <v-card width="80%" :title=sensor.name :subtitle=sensor.type variant="tonal" :text=sensor.last_value.value.toString()>
+                    <v-card width="60%" :title=sensor.name :subtitle=sensor.unit variant="tonal" :text=sensor.last_value.value.toString()>
                         <v-card-actions>
-                            <button @click="fetch_timeline(sensor.id)">time line</button>
+                            <button @click="fetch_timeline24h(sensor.id)" class="buttonchart">chart 24h</button>
+                            <button @click="fetch_timeline7d(sensor.id)" class="buttonchart">chart 7d</button>
+                            <button @click="fetch_timeline31d(sensor.id)" class="buttonchart">chart 31d</button>
                         </v-card-actions>
                     </v-card>
                 </v-col>
@@ -68,6 +80,11 @@
 .sensorwidget {
     width: 50%;
     margin-left: 25%;
+}
+
+.buttonchart {
+    margin-left: 2%;
+    margin-right: 2%;
 }
 
 .apexchart {

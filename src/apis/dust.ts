@@ -16,8 +16,18 @@ export const Trees = {
         return Api.get(`/${this.resource}/${id}`); // promise
     },
 
-    getSensor(sensorID: string){
+    getSensor24h(sensorID: string){
         //alert(`/${this.sensor}/${sensorID}`);
         return Api.get(`/${this.sensor}/${sensorID}?period=24h`); // promise
+    },
+
+    getSensor7d(sensorID: string){
+        //alert(`/${this.sensor}/${sensorID}`);
+        return Api.get(`/${this.sensor}/${sensorID}?period=7d`); // promise
+    },
+
+    getSensor31d(sensorID: string){
+        //alert(`/${this.sensor}/${sensorID}`);
+        return Api.get(`/${this.sensor}/${sensorID}?period=31d`); // promise
     }
 }
