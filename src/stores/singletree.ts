@@ -1,6 +1,5 @@
 import { defineStore } from "pinia";
 import { computed, ref } from 'vue';
-import type { Tree } from '@/types/tree';
 import type { SingleTree } from '@/types/singletree';
 import { Trees } from '@/apis/dust';
 import { useLocationStore } from "./location";
@@ -24,17 +23,15 @@ export const useTreeStore = defineStore('singletree', () => {
             singleTree.value = response.data;
             allsensors.value = response.data.sensors
             loading.value = false;
-            console.log(allsensors.value)
         })
         .catch((err) => {
-            //console.log(err);
             loading.value = false;
         })
     }
 
-    async function fetch_Sensor(){
+    async function fetch_Sensor(id:string){
         loading.value = true;
-        Trees.getSensor(sensorID.value)
+        Trees.getSensor(id)
         .then((response) =>{
             //console.log(response.data)
             sensor.value = response.data.values;
