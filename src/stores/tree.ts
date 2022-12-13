@@ -1,11 +1,9 @@
 import { defineStore } from "pinia";
 import { computed, ref } from 'vue';
 import type { Tree } from '@/types/tree';
-import type { SingleTree } from '@/types/singletree';
 import { Trees } from '@/apis/dust';
 import { useLocationStore } from "./location";
 import { distance_points } from "@/helpers/location_helper";
-import type { SensorValues } from "@/types/sensor";
 
 export const useTreeStore = defineStore('tree', () => {
 
@@ -19,7 +17,7 @@ export const useTreeStore = defineStore('tree', () => {
         loading.value = true;
         Trees.all()
         .then((response) =>{
-            //console.log(response)
+            console.log(response)
             trees.value = response.data.data;
             loading.value = false;
         })
@@ -30,7 +28,6 @@ export const useTreeStore = defineStore('tree', () => {
     }
 
     
-
     //getter functions
     const closest_tree = computed(() => {
             if(loading.value || trees.value.length === 0){

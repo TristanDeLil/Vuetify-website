@@ -30,14 +30,13 @@ export const useTreeStore = defineStore('singletree', () => {
     }
 
     async function fetch_Sensor24h(id:string){
-        loading.value = true;
+        //loading.value = true;
         Trees.getSensor24h(id)
         .then((response) =>{
             //console.log(response.data)
             sensor.value = response.data.values;
-            loading.value = false;
+            //loading.value = false;
             sensor.value.forEach(element => {
-                console.log(Math.round(5.95));
                 sensorval.value.push(Math.round(element.value));
                 sensortimes.value.push(element.time);
             });
@@ -48,7 +47,7 @@ export const useTreeStore = defineStore('singletree', () => {
     }
 
     async function fetch_Sensor7d(id:string){
-        loading.value = true;
+        //loading.value = true;
         Trees.getSensor7d(id)
         .then((response) =>{
             //console.log(response.data)
@@ -65,7 +64,7 @@ export const useTreeStore = defineStore('singletree', () => {
     }
 
     async function fetch_Sensor31d(id:string){
-        loading.value = true;
+        //loading.value = true;
         Trees.getSensor31d(id)
         .then((response) =>{
             //console.log(response.data)
