@@ -48,7 +48,10 @@
 
             <v-row v-for="sensor in treeStore.allsensors" :key="sensor.id">
                 <v-col class="sensorwidget">
-                    <v-card width="60%" :title=sensor.name :subtitle=sensor.unit variant="tonal" :text=sensor.last_value.value.toString()>
+                    <v-card width="60%" :title=sensor.name :subtitle=sensor.unit variant="tonal" :text=sensor.type.toString()>
+                        <v-badge :content=sensor.last_value.value.toString() inline>
+                            <v-icon icon="mdi-vuetify" size="x-large"></v-icon>
+                        </v-badge>
                         <v-card-actions>
                             <button @click="fetch_timeline24h(sensor.id)" class="buttonchart">chart 24h</button>
                             <button @click="fetch_timeline7d(sensor.id)" class="buttonchart">chart 7d</button>
