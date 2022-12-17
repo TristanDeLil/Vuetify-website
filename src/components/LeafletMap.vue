@@ -4,6 +4,9 @@
     import Leaflet from 'leaflet';
     import type { Location } from '@/types/location';
     import {DataMarker} from '@/lib/data_marker';
+    import { useLocationStore } from '@/stores/location';
+
+    const locationStore = useLocationStore();
 
     const props = defineProps({
         locations: {type: Array as PropType<Location[]>, default: () => []},
@@ -64,6 +67,8 @@
 
     onMounted(() => {
         console.log("Setting up the Leaflet map");
+        locationStore.locate_user();
+        center.value = [locationStore.location.latitude,locationStore.location.longitude];
         setup_leaflet();
         console.log(props.locations);
     })
@@ -82,7 +87,7 @@
 <style scoped>
 
 #map_container {
-    height: 50vh;
+    height: 60vh;
 }
 
 </style>

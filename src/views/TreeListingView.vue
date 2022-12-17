@@ -13,7 +13,7 @@
 
     const locations = ref([
         //{ id: '1', name: 'VIVES Xaverianen', latitude: 51.18721897883223, longitude: 3.2029320966172814 },
-        { id: '2', name: 'Frituur Bosrand', latitude: 51.187986416742454, longitude: 3.209243333778497 },
+        //{ id: '2', name: 'Frituur Bosrand', latitude: 51.187986416742454, longitude: 3.209243333778497 },
         //{ id: '3', name: 'VIVES Station', latitude: 51.1940399495556, longitude: 3.2180740271685564 },
     ] as Location[]);
 
@@ -30,7 +30,14 @@
             console.log("adding markers or some shit");
         }
     
-        
+    watch(
+        () => treeStore.trees,
+        (tree) => {
+            console.log('Locations changed');
+            addLocation();
+            refresh.value++;
+        }
+    )    
     
     onMounted(() => {
         treeStore.fetch_trees();
