@@ -1,4 +1,6 @@
 export interface Location {
-    longitude: number
-    latitude: number
+    id?: string;
+    name?: string;
+    longitude: number;
+    latitude: number;
 }
