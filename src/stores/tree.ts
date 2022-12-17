@@ -1,11 +1,9 @@
 import { defineStore } from "pinia";
 import { computed, ref } from 'vue';
 import type { Tree } from '@/types/tree';
-import type { SingleTree } from '@/types/singletree';
 import { Trees } from '@/apis/dust';
 import { useLocationStore } from "./location";
 import { distance_points } from "@/helpers/location_helper";
-import type { SensorValues } from "@/types/sensor";
 
 export const useTreeStore = defineStore('tree', () => {
 
