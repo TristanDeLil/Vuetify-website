@@ -1,6 +1,6 @@
 <script setup lang="ts">
     import { useTreeStore } from '@/stores/singletree';
-    import { useLocationStore } from '@/stores/location'
+    import { useLocationStore } from '@/stores/location';
     import { onMounted,ref } from 'vue';
     import { useRoute } from 'vue-router'
     //import VueApexCharts from "vue3-apexcharts"; 
@@ -13,10 +13,6 @@
           series: [{
             name: "value",
             data: treeStore.sensorval
-        }],
-        seriestest: [{
-            name: "value",
-            data: [30, 40, 35, 50, 49, 60, 70, 91]
         }],
         chartOptions: {
             chart: {
