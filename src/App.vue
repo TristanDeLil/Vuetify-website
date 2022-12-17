@@ -1,21 +1,19 @@
 <template>
     <v-app>
       <v-parallax src="https://cdn.vuetifyjs.com/images/backgrounds/vbanner.jpg">
-      <!-- <v-navigation-drawer app> -->
-        <!-- Sidebar navigation -->
-      <!-- </v-navigation-drawer> -->
-
+       
       <v-app-bar app class="bg-blue">
-        <!-- Top Navigation -->
-        
-        <!-- <v-spacer></v-spacer> -->
+        <!-- Top Navigation 
+        <v-navigation-drawer app>
+            Sidebar navigation 
+        </v-navigation-drawer>
+        <v-spacer></v-spacer> -->
 
         <v-app-bar-title>combined</v-app-bar-title>
         
         <v-spacer></v-spacer>
 
         <v-btn color="red" to="/">Home</v-btn>
-        <v-btn color="black" to="/about">About</v-btn>
         <v-btn color="red" to="/progressbar">ProgressBar</v-btn>
         <v-btn color="black" to="/chuck">chuck</v-btn>
         <v-btn color="red" to="/github">Github</v-btn>
@@ -38,7 +36,7 @@
         </v-container>
       </v-main>
 
-      <v-footer app>
+      <v-footer app color="black">
         
         <div class="text-center">
           <v-btn color="orange-darken-3" @click="snackbar = true">best button</v-btn>
@@ -49,6 +47,10 @@
           </template> -->
           </v-snackbar>
 
+        </div>
+        <v-spacer></v-spacer>
+        <div>
+            <v-btn color="black" to="/about">About</v-btn>
         </div>
       </v-footer>
     </v-parallax>
