@@ -49,8 +49,6 @@
 </script>
 
 <template>
-    
-    <h1>this is tree map</h1>
     <div class="map"  v-if="!treeStore.loading">
         <leaflet-map-vue :locations="locations" :refresh="refresh"/>
     </div>

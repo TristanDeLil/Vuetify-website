@@ -3,6 +3,7 @@
     import { useLocationStore } from '@/stores/location';
     import { onMounted,ref } from 'vue';
     import { useRoute } from 'vue-router'
+    import Trend from "@ddgll/vue3-trend";
     //import VueApexCharts from "vue3-apexcharts"; 
 
     const route = useRoute();
@@ -52,6 +53,13 @@
                         <v-badge :content=sensor.last_value.value.toString() inline>
                             <v-icon icon="mdi-vuetify" size="x-large"></v-icon>
                         </v-badge>
+                        <trend
+                            :data="[0, 2, 5, 9, 5, 10, 3, 5, 0, 0, 1, 8, 2, 9, 0]"
+                            :gradient="['#6fa8dc', '#42b983', '#2c3e50']"
+                            auto-draw
+                            smooth
+                            >
+                        </trend>
                         <v-card-actions>
                             <button @click="fetch_timeline24h(sensor.id)" class="buttonchart">chart 24h</button>
                             <button @click="fetch_timeline7d(sensor.id)" class="buttonchart">chart 7d</button>
@@ -60,7 +68,6 @@
                     </v-card>
                 </v-col>
             </v-row>
-            
             <apexchart class="apexchart" type="line" :options="options.chartOptions" :series="options.series" ></apexchart>
         </ul>
         <div v-else>
