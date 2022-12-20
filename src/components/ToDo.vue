@@ -20,7 +20,7 @@
             <v-col cols="1" sm="6" class="text-center">
 
                 <v-sheet class="pa-8 bg-white text-center" elevation="21">
-                    <v-row v-for="(q,i) in todoList" :key="i" @click="list_click(i)">
+                    <v-row v-for="(q,i) in todoList" :key="i" @click="todoList.splice(i,1);">
                         <v-col cols="18">
                             <p>{{ q }}</p>
                         </v-col>
