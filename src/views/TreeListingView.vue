@@ -52,20 +52,23 @@
     <div class="map"  v-if="!treeStore.loading">
         <leaflet-map-vue :locations="locations" :refresh="refresh"/>
     </div>
-    <div class="bg-white" elevation="21">
-        <h1>this is tree listing page</h1>
-        <ul v-if="!treeStore.loading">
-            <li v-for="tree in treeStore.trees" :key="tree.id">
-                <router-link :to="{ path: `tree/${tree.id}`}"><button class="image"><img class="image" :src="tree.image_url"></button></router-link>{{tree.name}}
-            </li>
-        </ul>
-        <div v-else>
-            <v-progress-linear color="deep-purple-accent-4" indeterminate rounded height="6"></v-progress-linear>
-        </div>
-        
-        <div id="closest" v-if="treeStore.closest_tree">
-            <p>the closest tree of the four is the {{treeStore.closest_tree.name}}</p>
-        </div>
+    <v-container class="bg-surface-variant" v-if="!treeStore.loading">
+            <h1>this is tree listing page</h1>
+            <v-row>
+            <v-col v-for="tree in treeStore.trees" :key="tree.id" cols="12" sm="6">
+                <v-sheet class="ma-2 pa-2">
+                    <router-link :to="{ path: `tree/${tree.id}`}"><button class="image"><img class="image" :src="tree.image_url"></button></router-link>{{tree.name}}
+                </v-sheet>
+            </v-col>
+            <v-col v-if="treeStore.closest_tree" cols="1" sm="5">
+                <v-sheet class="ma-5 pa-5" id="closest">
+                    <p>the closest tree of the four is the {{treeStore.closest_tree.name}}</p>
+                </v-sheet>
+            </v-col>
+            </v-row>
+    </v-container>
+    <div v-else>
+        <v-progress-linear color="deep-purple-accent-4" indeterminate rounded height="6"></v-progress-linear>
     </div>
 </template>
 
