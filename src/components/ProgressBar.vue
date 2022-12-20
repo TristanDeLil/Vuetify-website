@@ -8,16 +8,6 @@ export default {
     }
   },
 
-  watch: {
-      value (val) {
-        if (val <= 0) return
-
-        this.value = 100
-        //this.bufferValue = 10
-        
-      },
-    },
-
   beforeUnmount () {
     clearInterval(this.interval)
   },
