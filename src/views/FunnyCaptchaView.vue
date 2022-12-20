@@ -10,7 +10,7 @@
   }
 </script>
 
-<template>
+<template class="template">
   <h1 class="outer">Captcha View</h1>
   <div class="outer">
     
@@ -33,5 +33,6 @@
   width:100%;
   display: flex;
   justify-content: center;
+  color: whitesmoke;
 }
 </style>

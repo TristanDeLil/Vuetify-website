@@ -1,17 +1,27 @@
 <script setup lang="ts">
     import { ref, onMounted , watch } from 'vue';
     import type {PropType} from 'vue';
-    import Leaflet from 'leaflet';
+    import Leaflet, { icon } from 'leaflet';
     import type { Location } from '@/types/location';
     import {DataMarker} from '@/lib/data_marker';
     import { useLocationStore } from '@/stores/location';
 
     const locationStore = useLocationStore();
 
+    
+
     const props = defineProps({
         locations: {type: Array as PropType<Location[]>, default: () => []},
         refresh: { type: Number, default: 0 },
     })
+
+    var treeIcon = Leaflet.icon({
+        iconUrl: "https://www.iconpacks.net/icons/2/free-tree-icon-1578-thumb.png",
+
+        iconSize:     [38, 95], // size of the icon
+        iconAnchor:   [22, 94], // point of the icon which will correspond to marker's location
+        popupAnchor:  [-3, -76] // point from which the popup should open relative to the iconAnchor
+    });
 
     const center = ref([51.186917505979025, 3.2031807018500427] as Leaflet.LatLngTuple)
     const zoom = ref(13)    // Max = 19
@@ -39,7 +49,7 @@
         map.value.markers = Leaflet.layerGroup();
         //add markers to map
         props.locations.forEach((loc) => {
-            (new DataMarker([loc.latitude,loc.longitude], loc))
+            (new DataMarker([loc.latitude,loc.longitude], loc, {icon: treeIcon}))
                 .bindPopup(loc.name)
                 .addTo(map.value.markers) // add to layer group
                 .on('click',(event) => {
