@@ -4,7 +4,7 @@
     const todoList = ref(["go to work","get milk","pick up garry"]);
     const addlist = ref("");
 
-    function list_click(index){
+    function list_click(index: number){
         todoList.value.splice(index,1);
     }
 
