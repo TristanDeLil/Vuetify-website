@@ -60,7 +60,7 @@
                 <v-row v-for="(option, i) in question.options" :key="`opt${i}`">
                     <v-col cols="2" class="d-flex align-center text-center">
                         <v-btn @click="CorrectAnswer(option.correct)" variant="plain">
-                            HIT
+                            False
                         </v-btn>
                     </v-col>
                     <v-col cols="10">

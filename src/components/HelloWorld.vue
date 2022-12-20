@@ -2,7 +2,6 @@
 import { defineComponent,ref } from 'vue'
 
 // Logo
-import logo from '@/assets/logo.svg'
 const slides = ref([
                   {
                     src: "https://i.pinimg.com/originals/ef/8b/bd/ef8bbd4554dedcc2fd1fd15ab0ebd7a1.gif",
@@ -39,8 +38,6 @@ const slides = ref([
 
 <template>
   <v-container class="container">
-      
-
     <v-row class="text-center">
       <v-col class="mb-4">
         <v-carousel :show-arrows="false" cover cycle interval="5000">
