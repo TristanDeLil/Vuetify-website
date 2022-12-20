@@ -5,7 +5,7 @@
     const addlist = ref("");
 
     function list_click(index){
-        this.todoList.splice(index,1);
+        todoList.value.splice(index,1);
     }
 
     function list_Add(){
