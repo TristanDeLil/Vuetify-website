@@ -5,7 +5,7 @@ import vuetify from './plugins/vuetify'
 import { loadFonts } from './plugins/webfontloader'
 import { createPinia } from 'pinia'
 import VueApexCharts from "vue3-apexcharts";
-import "Leaflet/dist/Leaflet.css";
+import "leaflet/dist/leaflet.css";
 
 const pinia = createPinia()
 loadFonts()
