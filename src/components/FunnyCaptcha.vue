@@ -31,6 +31,7 @@ const captchaElements = ref([
     isFunny: false,
   }
 ])
+
 const confirm = function() {
   // console.log("User clicked the confirm button");
   const isCorrect = captchaElements.value.reduce(
@@ -62,18 +63,17 @@ onMounted(() => {
 </script>
 
 <template>
-  <v-row class="text-center">
-      <v-col class="mb-4">
-        <p v-if="props.seconds > 0">
-        You have {{ secondsLeft }} seconds left to decide if you're human.
-        </p>
-        <v-img class="image" v-for="(item, i) in captchaElements" :src="item.image" :key="`cpt${i}`" :class="{selected: item.isSelected}" @click="item.isSelected=!item.isSelected"/>
-        <v-btn class="ma-2" color="primary"  @click="confirm">Verify Captcha<v-icon end icon="mdi-checkbox-marked-circle"></v-icon></v-btn>
-      </v-col>
-  </v-row>
   <div class="bg-white">
-    
-  </div>
+    <v-row class="text-center">
+        <v-col class="mb-4">
+          <p v-if="props.seconds > 0">
+          You have {{ secondsLeft }} seconds left to decide if you're human.
+          </p>
+          <v-img class="image" v-for="(item, i) in captchaElements" :src="item.image" :key="`cpt${i}`" :class="{selected: item.isSelected}" @click="item.isSelected=!item.isSelected"/>
+          <v-btn class="ma-2" color="primary"  @click="confirm">Verify Captcha<v-icon end icon="mdi-checkbox-marked-circle"></v-icon></v-btn>
+        </v-col>
+    </v-row>
+    </div>
 </template>
 
 <style scoped>
