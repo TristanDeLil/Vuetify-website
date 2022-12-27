@@ -19,6 +19,7 @@
     'are you a newborne ?',
     'have you been living under a rock ?'
     ]);
+    
     const responsecounter = ref(0);
     const answerStatus = ref(false);
     const response = ref('');

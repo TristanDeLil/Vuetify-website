@@ -53,7 +53,7 @@
         <leaflet-map-vue :locations="locations" :refresh="refresh"/>
     </div>
     <v-container class="bg-surface-variant" v-if="!treeStore.loading">
-            <h1>this is tree listing page</h1>
+            <h1>click on a tree for more info</h1>
             <v-row>
             <v-col v-for="tree in treeStore.trees" :key="tree.id" cols="12" sm="6">
                 <v-sheet class="ma-2 pa-2">

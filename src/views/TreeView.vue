@@ -10,31 +10,22 @@
     const treeStore = useTreeStore();
     const locationStore = useLocationStore();
 
-    var options = ref({
-          series: [{
-            name: "value",
-            data: treeStore.sensorval
-        }],
-        chartOptions: {
-            chart: {
-                id: "vuechart-example",
-            },
-            xaxis: {
-                categories: treeStore.sensortimes,
-            },
-            },
-        });
+    const dialog = ref(false);
 
     const fetch_timeline24h = function(id : string){
         treeStore.fetch_Sensor24h(id);
+        console.log(treeStore.sensorval);
+        console.log(treeStore.options);
     }
 
     const fetch_timeline7d = function(id : string){
         treeStore.fetch_Sensor7d(id);
+        console.log(treeStore.sensorval);
     }
 
     const fetch_timeline31d = function(id : string){
         treeStore.fetch_Sensor31d(id);
+        console.log(treeStore.sensorval);
     }
 
     onMounted(() => {
@@ -61,14 +52,26 @@
                             >
                         </trend>
                         <v-card-actions>
-                            <button @click="fetch_timeline24h(sensor.id)" class="buttonchart">chart 24h</button>
-                            <button @click="fetch_timeline7d(sensor.id)" class="buttonchart">chart 7d</button>
-                            <button @click="fetch_timeline31d(sensor.id)" class="buttonchart">chart 31d</button>
+                            <button @click="fetch_timeline24h(sensor.id), dialog = true" class="buttonchart">chart 24h</button>
+                            <button @click="fetch_timeline7d(sensor.id), dialog = true" class="buttonchart">chart 7d</button>
+                            <button @click="fetch_timeline31d(sensor.id), dialog = true" class="buttonchart">chart 31d</button>
                         </v-card-actions>
+                        <v-dialog v-model="dialog">
+                            <v-card>
+                                <v-card-text v-if="!treeStore.apexloading">
+                                    <apexchart class="apexchart" type="line" :options="treeStore.options.chartOptions" :series="treeStore.options.series" ></apexchart>
+                                </v-card-text>
+                                <v-card-text v-else>
+                                    <v-progress-circular class="loadingapex" color="error" indeterminate :size="128" :width="12">fetching data</v-progress-circular>
+                                </v-card-text>
+                                <v-card-actions>
+                                <v-btn color="primary" block @click="dialog = false">Close Dialog</v-btn>
+                                </v-card-actions>
+                            </v-card>
+                        </v-dialog>
                     </v-card>
                 </v-col>
             </v-row>
-            <apexchart class="apexchart" type="line" :options="options.chartOptions" :series="options.series" ></apexchart>
         </ul>
         <div v-else>
             <v-progress-linear color="deep-purple-accent-4" indeterminate rounded height="6"></v-progress-linear>
@@ -105,6 +108,10 @@
     height: 10px;
 }
 
+.loadingapex{
+    margin-left: 45%;
+    margin-right: 45%;
+}
 
 #closest{
     margin: 50px;
