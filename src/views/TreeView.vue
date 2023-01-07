@@ -1,7 +1,7 @@
 <script setup lang="ts">
     import { useTreeStore } from '@/stores/singletree';
     import { useLocationStore } from '@/stores/location';
-    import { onMounted,ref } from 'vue';
+    import { onMounted,ref,watch } from 'vue';
     import { useRoute } from 'vue-router'
     import Trend from "@ddgll/vue3-trend";
     //import VueApexCharts from "vue3-apexcharts"; 
@@ -28,6 +28,14 @@
         console.log(treeStore.sensorval);
     }
 
+    watch(
+        () => treeStore.singleTree,
+        (tree) => {
+            console.log('setting the trendlines');
+            treeStore.fetch_trendline();
+        }
+    )  
+
     onMounted(() => {
         treeStore.fetch_treeID(route.params.id.toString());
     }) 
@@ -38,14 +46,14 @@
         
         <ul v-if="!treeStore.loading">
 
-            <v-row v-for="sensor in treeStore.allsensors" :key="sensor.id">
+            <v-row v-for="(sensor,index) in treeStore.allsensors">
                 <v-col class="sensorwidget">
                     <v-card width="60%" :title=sensor.name :subtitle=sensor.unit variant="tonal" :text=sensor.type.toString()>
                         <v-badge :content=sensor.last_value.value.toString() inline>
                             <v-icon icon="mdi-vuetify" size="x-large"></v-icon>
                         </v-badge>
                         <trend
-                            :data="[0, 2, 5, 9, 5, 10, 3, 5, 0, 0, 1, 8, 2, 9, 0]"
+                            :data="treeStore.alltrendline[index]"
                             :gradient="['#6fa8dc', '#42b983', '#2c3e50']"
                             auto-draw
                             smooth
