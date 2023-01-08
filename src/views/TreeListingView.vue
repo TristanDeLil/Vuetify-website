@@ -60,7 +60,7 @@
                     <router-link :to="{ path: `tree/${tree.id}`}"><button class="image"><img class="image" :src="tree.image_url"></button></router-link>{{tree.name}}
                 </v-sheet>
             </v-col>
-            <v-col v-if="treeStore.closest_tree" cols="1" sm="5">
+            <v-col id="treebox" v-if="treeStore.closest_tree" cols="1" sm="8">
                 <v-sheet class="ma-5 pa-5" id="closest">
                     <p>the closest tree of the four is the {{treeStore.closest_tree.name}}</p>
                 </v-sheet>
@@ -79,6 +79,10 @@
 }
 
 #closest{
-    margin: 50px;
+    text-align: center;
+}
+
+#treebox {
+    margin-left: 15%;
 }
 </style>

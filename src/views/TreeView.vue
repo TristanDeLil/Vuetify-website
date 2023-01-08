@@ -47,13 +47,13 @@
         <ul v-if="!treeStore.loading">
 
             <v-row v-for="(sensor,index) in treeStore.allsensors">
-                <v-col class="sensorwidget">
+                <v-col class="sensorwidget" cols="6" sm="8">
                     <v-card width="60%" :title=sensor.name :subtitle=sensor.unit variant="tonal" :text=sensor.type.toString()>
                         <v-badge :content=sensor.last_value.value.toString() inline>
                             <v-icon icon="mdi-vuetify" size="x-large"></v-icon>
                         </v-badge>
                         <trend
-                            :data="treeStore.alltrendline[index]"
+                            :data=treeStore.alltrendline[index]
                             :gradient="['#6fa8dc', '#42b983', '#2c3e50']"
                             auto-draw
                             smooth
@@ -73,7 +73,7 @@
                                     <v-progress-circular class="loadingapex" color="error" indeterminate :size="128" :width="12">fetching data</v-progress-circular>
                                 </v-card-text>
                                 <v-card-actions>
-                                <v-btn color="primary" block @click="dialog = false">Close Dialog</v-btn>
+                                <v-btn color="primary" block @click="dialog = false">Close Histogram</v-btn>
                                 </v-card-actions>
                             </v-card>
                         </v-dialog>
@@ -95,8 +95,7 @@
 }
 
 .sensorwidget {
-    width: 50%;
-    margin-left: 25%;
+    margin-left: 30%;
 }
 
 .buttonchart {

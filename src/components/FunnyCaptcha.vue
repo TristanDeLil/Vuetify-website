@@ -11,22 +11,22 @@ const props = defineProps({
 })
 const captchaElements = ref([
   {
-    image: 'https://i.pinimg.com/736x/0a/bb/e5/0abbe546e479edc1eb62f5a8ccd66328.jpg',
+    image: 'https://banner2.cleanpng.com/20180412/kye/kisspng-python-programming-language-computer-programming-language-5acfdc3636bac7.8891188615235717662242.jpg',
     isSelected: false,
     isFunny: true,
   },
   {
-    image: 'https://www.rd.com/wp-content/uploads/2018/02/25_Hilarious-Photos-that-Will-Get-You-Through-the-Week_280228817_Doty911.jpg?fit=640,800',
+    image: 'https://e7.pngegg.com/pngimages/46/626/png-clipart-c-logo-the-c-programming-language-computer-icons-computer-programming-source-code-programming-miscellaneous-template.png',
     isSelected: false,
     isFunny: true,
   },
   {
-    image: 'https://memesfeel.com/wp-content/uploads/2021/06/funny-pictures-2.png',
+    image: 'https://cacm.acm.org/system/assets/0003/2653/092618_Kackr.io_Cobol.large.jpg?1537981861&1537981860',
     isSelected: false,
     isFunny: true,
   },
   {
-    image: 'https://static.jobat.be/uploadedImages/pictures/regi-penxten-14.jpg',
+    image: 'https://cdn.pixabay.com/photo/2017/08/05/11/16/logo-2582748_960_720.png',
     isSelected: false,
     isFunny: false,
   }
@@ -65,11 +65,24 @@ onMounted(() => {
 <template>
   <div class="bg-white">
     <v-row class="text-center">
-        <v-col class="mb-4">
+        <v-col>
+          <p v-if="props.seconds > 0">
+          select the programming languages
+          </p>
           <p v-if="props.seconds > 0">
           You have {{ secondsLeft }} seconds left to decide if you're human.
           </p>
-          <v-img class="image" v-for="(item, i) in captchaElements" :src="item.image" :key="`cpt${i}`" :class="{selected: item.isSelected}" @click="item.isSelected=!item.isSelected"/>
+        </v-col>
+      </v-row>
+      <v-row>
+        <v-col col="12" sm="8">
+          <v-sheet class="ma-1 pa-1">
+            <v-img class="image" v-for="(item, i) in captchaElements" :src="item.image" :key="`cpt${i}`" :class="{selected: item.isSelected}" @click="item.isSelected=!item.isSelected"/>
+          </v-sheet>
+        </v-col>
+      </v-row>
+    <v-row>
+        <v-col>
           <v-btn class="ma-2" color="primary"  @click="confirm">Verify Captcha<v-icon end icon="mdi-checkbox-marked-circle"></v-icon></v-btn>
         </v-col>
     </v-row>

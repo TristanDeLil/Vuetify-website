@@ -14,10 +14,10 @@ export const useTreeStore = defineStore('singletree', () => {
     const alltrendline = ref([] as any);
     const sensorval = ref([] as Number[]);
     const sensortimes = ref([] as string[]);
+    const allsensors = ref([] as AllSensors[]);
     const loading = ref(false);
     const apexloading = ref(false);
-    const allsensors = ref([] as AllSensors[]);
-
+    
     var options = ref({
         series: [{
           data: sensorval.value
@@ -34,6 +34,16 @@ export const useTreeStore = defineStore('singletree', () => {
 
     async function fetch_treeID(id: string){
         loading.value = true;
+
+        singleTree.value = [];
+        sensor.value = [];
+        sensortrend.value = [];
+        trendline.value = [];
+        alltrendline.value = [];
+        sensorval.value = [];
+        sensortimes.value = [];
+        allsensors.value = [];
+
         Trees.getTree(id)
         .then((response) =>{
             singleTree.value = response.data;
@@ -48,6 +58,8 @@ export const useTreeStore = defineStore('singletree', () => {
     async function fetch_trendline(){
         loading.value = true;
         trendline.value = [];
+        sensortrend.value = [];
+        alltrendline.value = [];
         console.log("trendline");
 
         for (let index = 0; index < allsensors.value.length; index++) {
@@ -55,8 +67,9 @@ export const useTreeStore = defineStore('singletree', () => {
             
             Trees.getSensor24h(sensor.id)
             .then((response) =>{
-                //console.log("response data");
-                //console.log(response.data.values);
+                console.log("response data");
+                console.log(response.data.values);
+
                 sensortrend.value = response.data.values;
                 sensortrend.value.forEach(element => {
                     trendline.value.push(Math.round(element.value));

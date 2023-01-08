@@ -4,8 +4,11 @@
 
 <template>
   <div class="about">
-    <h1>This is an about page {{dust_api}}</h1>
-    <h2>{{$GITHUB_BEARER_TOKEN}}</h2>
+    <p >
+      This is the website of Tristan. this is a website that combines some of my previous work in to one big project and add the tree list and map pages to it. 
+      <br/>
+      I made use of vuetify 3 for the components which you will see a lot of in this porject.
+    </p>
   </div>
 </template>
 
@@ -15,6 +18,7 @@
     min-height: 100vh;
     display: flex;
     align-items: center;
+    color: whitesmoke;
   }
 }
 </style>
