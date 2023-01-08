@@ -18,8 +18,8 @@
     var treeIcon = Leaflet.icon({
         iconUrl: "https://www.iconpacks.net/icons/2/free-tree-icon-1578-thumb.png",
 
-        iconSize:     [40, 75], // size of the icon
-        iconAnchor:   [22, 94], // point of the icon which will correspond to marker's location
+        iconSize:     [20, 40], // size of the icon
+        iconAnchor:   [20, 40], // point of the icon which will correspond to marker's location
         popupAnchor:  [-3, -76] // point from which the popup should open relative to the iconAnchor
     });
 

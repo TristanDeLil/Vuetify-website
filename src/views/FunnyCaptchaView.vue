@@ -18,10 +18,10 @@
         v-if="showCaptcha"
         @correct="processCaptcha(true)"
         @incorrect="processCaptcha(false)"
-        seconds="10"
+        seconds="100"
     />
 
-    <template v-else>
+    <template v-else class="bg-surface-variant">
       <p v-if="isCaptchaCorrect">Oooofff at least you are sentient</p>
       <p v-else>Oh sorry, no place for robots here !</p>
     </template>

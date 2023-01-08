@@ -18,7 +18,7 @@ export const Trees = {
 
     getSensor24h(sensorID: string){
         //alert(`/${this.sensor}/${sensorID}`);
-        return Api.get(`/${this.sensor}/${sensorID}?period=24h`); // promise
+        return Api.get(`/${this.sensor}/${sensorID}?period=24h&every=30m`); // promise
     },
 
     getSensor7d(sensorID: string){
